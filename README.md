@@ -17,7 +17,7 @@ This repository organizes all selected projects completed during the **CodSoft C
 | 1 | [`Task2_Phishing_Awareness/`](./Task2_Phishing_Awareness/) | **CyberShield** – Phishing Awareness and Education Platform | HTML5, CSS3, Vanilla JS, Local SVGs | Completed & QA Verified |
 | 2 | [`Task3_Secure_Code_Assessment/`](./Task3_Secure_Code_Assessment/) | **Secure Code Assessment & AST SAST Scanner** | Python 3, AST, Flask, SQLite, Unittest | Completed & QA Verified |
 | 3 | [`Task5_Secure_File_Sharing/`](./Task5_Secure_File_Sharing/) | **SecureVault** – Encrypted File Sharing System (RBAC & Expiring Links) | Node.js v24, Crypto (AES-256-GCM), SQLite, HTML/CSS/JS | Completed & QA Verified |
-| 4 | [`Task1_Network_Packet_Analyzer/`](./Task1_Network_Packet_Analyzer/) | Network Packet Analyzer | Planned | Planned |
+| 4 | [`Task1_Network_Packet_Analyzer/`](./Task1_Network_Packet_Analyzer/) | **Network Packet Analyzer** (Socket/Scapy & PCAP Dissector) | Python 3, `socket`, `struct`, PCAP, Unittest | Completed & QA Verified |
 
 ---
 
@@ -36,6 +36,10 @@ A complete static and dynamic security assessment suite featuring a Python AST-b
 A zero-dependency Node.js v24 full-stack encrypted file-sharing platform featuring `scrypt` authentication, **AES-256-GCM** encryption at rest, **SHA-256** integrity verification, **Role-Based Access Control (`admin`, `uploader`, `viewer`)**, security audit logs, and **HMAC-SHA256 signed expiring/revocable download links**.
 - **Documentation & Setup:** [`Task5_Secure_File_Sharing/README.md`](./Task5_Secure_File_Sharing/README.md)
 
+### 4. Task 1 – Network Packet Analyzer (`Task1_Network_Packet_Analyzer/`)
+A Python CLI packet analyzer and binary protocol dissector (`socket`, `struct`, and optional `scapy`) supporting live capture, Wireshark-compatible `.pcap` inspection, protocol/IP filtering, CSV/JSON export, and traffic summaries.
+- **Documentation & Setup:** [`Task1_Network_Packet_Analyzer/README.md`](./Task1_Network_Packet_Analyzer/README.md)
+
 ---
 
 ## Repository Structure
@@ -44,7 +48,12 @@ A zero-dependency Node.js v24 full-stack encrypted file-sharing platform featuri
 CODSOFT_TASKSNO/
 |-- .gitignore
 |-- README.md
-|-- Task1_Network_Packet_Analyzer/      # Planned (empty placeholder)
+|-- Task1_Network_Packet_Analyzer/      # Completed: Python Socket/PCAP Packet Analyzer
+|   |-- packet_analyzer.py
+|   |-- analyzer/
+|   |-- samples/
+|   |-- tests/test_packet_analyzer.py
+|   |-- README.md
 |-- Task2_Phishing_Awareness/           # Completed: CyberShield Web Platform
 |   |-- index.html
 |   |-- style.css
