@@ -23,3 +23,8 @@ npm-debug.log*
 *.log
 *.db
 *.sqlite3
+
+# Task 5 runtime storage and local keys
+Task5_Secure_File_Sharing/storage/
+Task5_Secure_File_Sharing/data/
+.vault_key

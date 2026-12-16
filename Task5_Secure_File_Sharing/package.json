@@ -1,0 +1,12 @@
+{
+  "name": "codsoft-task5-secure-file-sharing",
+  "version": "1.0.0",
+  "description": "Encrypted Secure File Sharing System with RBAC, AES-256-GCM at-rest encryption, and expiring temporary download links (CodSoft Task 5).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/security.test.js"
+  },
+  "author": "J Sujan",
+  "license": "MIT"
+}

@@ -16,7 +16,7 @@ This repository organizes all selected projects completed during the **CodSoft C
 | :---: | :--- | :--- | :--- | :--- |
 | 1 | [`Task2_Phishing_Awareness/`](./Task2_Phishing_Awareness/) | **CyberShield** – Phishing Awareness and Education Platform | HTML5, CSS3, Vanilla JS, Local SVGs | Completed & QA Verified |
 | 2 | [`Task3_Secure_Code_Assessment/`](./Task3_Secure_Code_Assessment/) | **Secure Code Assessment & AST SAST Scanner** | Python 3, AST, Flask, SQLite, Unittest | Completed & QA Verified |
-| 3 | [`Task5_Secure_File_Sharing/`](./Task5_Secure_File_Sharing/) | Secure File Sharing System | Planned | Planned |
+| 3 | [`Task5_Secure_File_Sharing/`](./Task5_Secure_File_Sharing/) | **SecureVault** – Encrypted File Sharing System (RBAC & Expiring Links) | Node.js v24, Crypto (AES-256-GCM), SQLite, HTML/CSS/JS | Completed & QA Verified |
 | 4 | [`Task1_Network_Packet_Analyzer/`](./Task1_Network_Packet_Analyzer/) | Network Packet Analyzer | Planned | Planned |
 
 ---
@@ -31,6 +31,10 @@ This repository organizes all selected projects completed during the **CodSoft C
 A complete static and dynamic security assessment suite featuring a Python AST-based SAST scanner (`secure_audit_scanner.py`), a deliberately vulnerable Student Note Vault baseline, an automated OWASP Top 10 / CWE vulnerability report, a remediated secure Flask application, and an 8-test exploit-vs-patch `unittest` suite.
 - **Documentation & Setup:** [`Task3_Secure_Code_Assessment/README.md`](./Task3_Secure_Code_Assessment/README.md)
 - **Generated Audit Report:** [`Task3_Secure_Code_Assessment/reports/SECURITY_AUDIT_REPORT.md`](./Task3_Secure_Code_Assessment/reports/SECURITY_AUDIT_REPORT.md)
+
+### 3. Task 5 – SecureVault (`Task5_Secure_File_Sharing/`)
+A zero-dependency Node.js v24 full-stack encrypted file-sharing platform featuring `scrypt` authentication, **AES-256-GCM** encryption at rest, **SHA-256** integrity verification, **Role-Based Access Control (`admin`, `uploader`, `viewer`)**, security audit logs, and **HMAC-SHA256 signed expiring/revocable download links**.
+- **Documentation & Setup:** [`Task5_Secure_File_Sharing/README.md`](./Task5_Secure_File_Sharing/README.md)
 
 ---
 
@@ -54,5 +58,11 @@ CODSOFT_TASKSNO/
 |   |-- tests/test_security_assessment.py
 |   |-- reports/
 |   |-- README.md
-|-- Task5_Secure_File_Sharing/          # Planned (empty placeholder)
+|-- Task5_Secure_File_Sharing/          # Completed: SecureVault Encrypted File Sharing
+|   |-- server.js
+|   |-- package.json
+|   |-- src/
+|   |-- public/
+|   |-- tests/security.test.js
+|   |-- README.md
 ```

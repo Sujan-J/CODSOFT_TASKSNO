@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault | Encrypted File Sharing &amp; RBAC Platform</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="shield-badge" aria-hidden="true">SV</span>
+        <div>
+          <h1>SecureVault</h1>
+          <p class="subtitle">AES-256-GCM Encrypted File Sharing • RBAC • Expiring Links</p>
+        </div>
+      </div>
+
+      <div id="user-session-bar" class="session-bar hidden">
+        <span class="pill" id="active-user-pill">User</span>
+        <button type="button" id="logout-btn" class="btn btn-outline">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Authentication Panel -->
+    <section id="auth-section" class="auth-grid" aria-label="Authentication">
+      <article class="card">
+        <h2>Sign In to SecureVault</h2>
+        <p class="muted">Authenticate with scrypt-verified credentials and HttpOnly session cookies.</p>
+
+        <form id="login-form" class="form-stack">
+          <label class="field">
+            <span>Username</span>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="e.g., admin, uploader, viewer">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter password">
+          </label>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+
+        <div class="demo-box">
+          <h3>Seeded Demo Accounts (RBAC Testing)</h3>
+          <div class="demo-buttons">
+            <button type="button" class="btn btn-sm btn-secondary demo-fill-btn" data-user="admin" data-pass="AdminVault!2026">Admin</button>
+            <button type="button" class="btn btn-sm btn-secondary demo-fill-btn" data-user="uploader" data-pass="UploadVault!2026">Uploader</button>
+            <button type="button" class="btn btn-sm btn-secondary demo-fill-btn" data-user="viewer" data-pass="ViewVault!2026">Viewer</button>
+          </div>
+          <p class="muted small">Click a role button above to populate demo credentials, then click Sign In.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Register New Account</h2>
+        <p class="muted">Self-registration permits <code>viewer</code> or <code>uploader</code> roles only (admin escalation is blocked server-side).</p>
+
+        <form id="register-form" class="form-stack">
+          <label class="field">
+            <span>Username (3–24 chars)</span>
+            <input type="text" id="reg-username" required placeholder="e.g., sujan_dev">
+          </label>
+          <label class="field">
+            <span>Password (min 8 chars)</span>
+            <input type="password" id="reg-password" required placeholder="Strong password">
+          </label>
+          <label class="field">
+            <span>Role</span>
+            <select id="reg-role">
+              <option value="viewer">Viewer (Read &amp; Download Shared)</option>
+              <option value="uploader">Uploader (Upload, Share &amp; Manage Own)</option>
+            </select>
+          </label>
+          <button type="submit" class="btn btn-secondary">Create Account</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <section id="vault-section" class="hidden" aria-label="Encrypted File Vault">
+      <div class="workspace-grid">
+        <!-- Upload Card -->
+        <article id="upload-card" class="card">
+          <h2>Upload &amp; Encrypt File</h2>
+          <p class="muted">Files are encrypted server-side using <strong>AES-256-GCM</strong> with a unique 12-byte IV and verified via <strong>SHA-256</strong> before decryption.</p>
+
+          <form id="upload-form" class="form-stack">
+            <label class="field">
+              <span>Choose File (max 5 MB)</span>
+              <input type="file" id="upload-file-input" required>
+            </label>
+            <label class="field">
+              <span>Access Visibility Scope (RBAC)</span>
+              <select id="upload-scope">
+                <option value="private">Private (Owner &amp; Admin Only)</option>
+                <option value="all">Shared With All Authenticated Users</option>
+                <option value="uploader">Shared With Uploaders &amp; Admins</option>
+                <option value="viewer">Shared With Viewers &amp; Admins</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary" id="upload-submit-btn">Encrypt &amp; Upload</button>
+          </form>
+
+          <p id="viewer-upload-notice" class="notice-box hidden">
+            Your current role is <strong>viewer</strong>. Upload, share-creation, and delete actions are disabled by RBAC policy.
+          </p>
+        </article>
+
+        <!-- Expiring Share Link Result Card -->
+        <article class="card">
+          <h2>Temporary Download Link Generator</h2>
+          <p class="muted">Generate HMAC-SHA256 signed links with strict expiration times. Links can also be revoked immediately.</p>
+          <div class="ttl-row">
+            <label for="share-ttl-select">Default Link Expiry:</label>
+            <select id="share-ttl-select">
+              <option value="60">1 Minute (60s)</option>
+              <option value="300" selected>5 Minutes (300s)</option>
+              <option value="3600">1 Hour (3600s)</option>
+              <option value="86400">24 Hours</option>
+            </select>
+          </div>
+          <div id="share-output-box" class="share-output-box">
+            <p class="muted">Click <strong>Share Link</strong> next to any authorized file below to create a signed expiring download link.</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Encrypted Files List -->
+      <article class="card table-card">
+        <div class="card-head-row">
+          <div>
+            <h2>Authorized Encrypted Files</h2>
+            <p class="muted small">Showing only files permitted for your current role and ownership.</p>
+          </div>
+          <button type="button" id="refresh-files-btn" class="btn btn-sm btn-outline">Refresh List</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Filename</th>
+                <th>Owner</th>
+                <th>Visibility</th>
+                <th>Size</th>
+                <th>SHA-256 Digest</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="files-table-body">
+              <tr><td colspan="6" class="muted">No files available yet.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- Admin-Only Security Audit Logs -->
+      <article id="audit-card" class="card table-card hidden">
+        <div class="card-head-row">
+          <div>
+            <h2>Security Audit Log (Admin Only)</h2>
+            <p class="muted small">Tracks authentication events, encrypted uploads, downloads, share links, and RBAC denials.</p>
+          </div>
+          <button type="button" id="refresh-audit-btn" class="btn btn-sm btn-outline">Refresh Logs</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Details</th>
+              </tr>
+            </thead>
+            <tbody id="audit-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
