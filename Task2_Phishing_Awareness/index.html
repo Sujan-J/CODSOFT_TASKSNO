@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberShield – Interactive Phishing Awareness and Defensive Cybersecurity Education Platform.">
+  <title>CyberShield | Phishing Awareness &amp; Education Platform</title>
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="CyberShield Home">
+        <img src="images/favicon.svg" alt="" width="34" height="34" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-name">CyberShield</span>
+          <span class="brand-tag">Phishing Awareness Lab</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary sections">
+        <ul class="nav-list">
+          <li><a href="#what-is-phishing" class="nav-link">Basics</a></li>
+          <li><a href="#types" class="nav-link">Types</a></li>
+          <li><a href="#email-lab" class="nav-link">Email Lab</a></li>
+          <li><a href="#url-awareness" class="nav-link">URL Inspector</a></li>
+          <li><a href="#social-engineering" class="nav-link">Social Engineering</a></li>
+          <li><a href="#case-studies" class="nav-link">Case Studies</a></li>
+          <li><a href="#safety-tips" class="nav-link">Safety Tips</a></li>
+          <li><a href="#quiz" class="nav-link nav-link-cta">Quiz</a></li>
+          <li><a href="#summary" class="nav-link">Checklist</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Scroll Reading Progress Bar -->
+    <div class="reading-progress-track" aria-hidden="true">
+      <div class="reading-progress-fill" id="reading-progress-fill"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================
+         MODULE 1: HOME / HERO DASHBOARD
+         ===================================================== -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Defensive Cybersecurity Training • 100% Safe &amp; Local</span>
+            </div>
+            <h1 id="hero-heading" class="hero-title">
+              Think Before You <span class="gradient-text">Click!</span>
+            </h1>
+            <p class="hero-subtitle">
+              CyberShield is an interactive educational platform designed to help students and everyday internet users recognize phishing emails, decode deceptive URLs, resist social engineering, and protect their digital identities.
+            </p>
+            <div class="hero-actions">
+              <a href="#what-is-phishing" class="btn btn-primary">Start Learning</a>
+              <a href="#email-lab" class="btn btn-secondary">Try Email Lab</a>
+              <a href="#quiz" class="btn btn-outline">Take 12-Question Quiz</a>
+            </div>
+
+            <div class="hero-metrics" aria-label="Platform highlights">
+              <div class="metric-card">
+                <span class="metric-value">10</span>
+                <span class="metric-label">Learning Modules</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">3</span>
+                <span class="metric-label">Email Scenarios</span>
+              </div>
+              <div class="metric-card">
+                <span class="metric-value">100%</span>
+                <span class="metric-label">Offline &amp; Private</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <img
+              src="images/hero-shield.svg"
+              alt="CyberShield holographic shield blocking a deceptive phishing email and verifying a trusted domain"
+              width="560"
+              height="440"
+              class="hero-illustration"
+            >
+          </div>
+        </div>
+
+        <!-- Learning Module Dashboard Cards -->
+        <div class="dashboard-header">
+          <div>
+            <h2 class="section-kicker">Learning Dashboard</h2>
+            <p class="muted-text">Jump directly to any training module below. Every exercise runs safely inside your browser.</p>
+          </div>
+          <div class="progress-badge" id="module-progress-badge" aria-live="polite">
+            Modules Explored: <strong id="explored-count">1</strong> / 10
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <a href="#what-is-phishing" class="module-card" data-module-link="what-is-phishing">
+            <span class="module-num">Module 02</span>
+            <h3>What Is Phishing?</h3>
+            <p>Understand impersonation, psychological triggers, and the 5-stage attack lifecycle.</p>
+          </a>
+          <a href="#types" class="module-card" data-module-link="types">
+            <span class="module-num">Module 03</span>
+            <h3>Types of Phishing</h3>
+            <p>Explore email, spear phishing, smishing, vishing, clone phishing, and website spoofing.</p>
+          </a>
+          <a href="#email-lab" class="module-card" data-module-link="email-lab">
+            <span class="module-num">Module 04</span>
+            <h3>Spot the Phishing Email</h3>
+            <p>Inspect realistic fictional emails and flag hidden red flags in an interactive inbox.</p>
+          </a>
+          <a href="#url-awareness" class="module-card" data-module-link="url-awareness">
+            <span class="module-num">Module 05</span>
+            <h3>Fake Website Awareness</h3>
+            <p>Learn URL anatomy, HTTPS myths, and test addresses with our local-only URL inspector.</p>
+          </a>
+          <a href="#social-engineering" class="module-card" data-module-link="social-engineering">
+            <span class="module-num">Module 06</span>
+            <h3>Social Engineering</h3>
+            <p>Recognize urgency, fear, authority impersonation, fake rewards, and trust manipulation.</p>
+          </a>
+          <a href="#case-studies" class="module-card" data-module-link="case-studies">
+            <span class="module-num">Module 07</span>
+            <h3>Real-World Case Studies</h3>
+            <p>Analyze documented historical breaches and see how simple lures caused major impact.</p>
+          </a>
+          <a href="#safety-tips" class="module-card" data-module-link="safety-tips">
+            <span class="module-num">Module 08</span>
+            <h3>Cybersecurity Safety Tips</h3>
+            <p>Master practical habits: MFA, password managers, sender verification, and reporting.</p>
+          </a>
+          <a href="#quiz" class="module-card" data-module-link="quiz">
+            <span class="module-num">Module 09</span>
+            <h3>Interactive Quiz</h3>
+            <p>Test your knowledge with 12 scenario-based questions and instant explanations.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 2: WHAT IS PHISHING?
+         ===================================================== -->
+    <section id="what-is-phishing" class="section" aria-labelledby="what-is-phishing-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 02 • Core Foundations</span>
+          <h2 id="what-is-phishing-heading">What Is Phishing?</h2>
+          <p class="section-lead">
+            <strong>Phishing</strong> is a cyberattack technique where attackers disguise themselves as trustworthy organizations or people—such as banks, universities, delivery couriers, or IT support—to trick victims into revealing passwords, one-time codes (OTPs), financial details, or opening malicious attachments.
+          </p>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="info-card">
+            <div class="icon-badge cyan" aria-hidden="true">01</div>
+            <h3>How Impersonation Works</h3>
+            <p>
+              Attackers copy official logos, email signatures, tone of voice, and webpage layouts. They spoof display names or register lookalike domains so a quick glance makes a fake message look authentic.
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="icon-badge amber" aria-hidden="true">02</div>
+            <h3>Why People Fall Victim</h3>
+            <p>
+              Phishing targets human psychology rather than software flaws. Distraction, high workload, fear of account loss, respect for authority, or excitement over an unexpected reward can override careful checking.
+            </p>
+          </article>
+          <article class="info-card">
+            <div class="icon-badge rose" aria-hidden="true">03</div>
+            <h3>How Data Gets Stolen</h3>
+            <p>
+              Victims are pushed to fake login forms that capture typed credentials, asked directly for OTPs over phone/chat, or tricked into running an infected file that installs spyware or keyloggers.
+            </p>
+          </article>
+        </div>
+
+        <!-- Visual Flow Diagram + Interactive Stage Breakdown -->
+        <div class="panel lifecycle-panel">
+          <div class="panel-header">
+            <div>
+              <h3>The Phishing Attack Lifecycle</h3>
+              <p class="muted-text">Follow how an attack progresses from preparation to compromise—and where you can break the chain.</p>
+            </div>
+          </div>
+
+          <figure class="diagram-frame">
+            <img
+              src="images/lifecycle-flow.svg"
+              alt="Five-stage phishing attack lifecycle diagram: Recon and Bait, Deceptive Lure, Human Trigger, Action or Trap, and Compromise"
+              width="960"
+              height="260"
+            >
+            <figcaption>Figure 1: Five stages of a typical phishing attack and key defensive breakpoints.</figcaption>
+          </figure>
+
+          <div class="stage-tabs" role="tablist" aria-label="Phishing lifecycle stages">
+            <button type="button" class="stage-tab active" role="tab" aria-selected="true" data-stage="0">1. Recon &amp; Bait</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="1">2. Deceptive Lure</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="2">3. Human Trigger</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="3">4. Action / Trap</button>
+            <button type="button" class="stage-tab" role="tab" aria-selected="false" data-stage="4">5. Compromise</button>
+          </div>
+
+          <div class="stage-detail" id="stage-detail" aria-live="polite">
+            <!-- Populated and updated by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 3: TYPES OF PHISHING
+         ===================================================== -->
+    <section id="types" class="section section-alt" aria-labelledby="types-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 03 • Attack Vectors</span>
+          <h2 id="types-heading">Common Types of Phishing</h2>
+          <p class="section-lead">
+            Phishing happens across email, text messages, phone calls, and spoofed websites. Filter by channel below to explore all six major types and clearly labeled fictional examples.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter phishing types by category">
+          <button type="button" class="filter-btn active" data-filter="all">All Types (6)</button>
+          <button type="button" class="filter-btn" data-filter="messaging">Email &amp; SMS</button>
+          <button type="button" class="filter-btn" data-filter="targeted">Targeted &amp; Voice</button>
+          <button type="button" class="filter-btn" data-filter="web">Website Spoofing</button>
+        </div>
+
+        <div class="card-grid cols-3" id="phishing-types-grid">
+          <article class="type-card" data-category="messaging">
+            <div class="type-card-top">
+              <span class="badge badge-blue">Bulk Attack</span>
+              <h3>Email Phishing</h3>
+            </div>
+            <p class="type-def">
+              Mass-sent deceptive emails pretending to come from popular banks, streaming services, or cloud providers, hoping a percentage of recipients take the bait.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>An email addressed "Dear Customer" claims your <code>CloudBox.example</code> storage is full and urges you to log in via a lookalike link within 2 hours.</p>
+            </div>
+          </article>
+
+          <article class="type-card" data-category="targeted">
+            <div class="type-card-top">
+              <span class="badge badge-amber">High Precision</span>
+              <h3>Spear Phishing</h3>
+            </div>
+            <p class="type-def">
+              A customized attack aimed at a specific individual, student, or employee using real details gathered from public profiles, social media, or company directories.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>An attacker reads a student's LinkedIn post about an internship and sends a tailored email posing as the HR coordinator requesting login verification on a fake portal.</p>
+            </div>
+          </article>
+
+          <article class="type-card" data-category="messaging">
+            <div class="type-card-top">
+              <span class="badge badge-cyan">SMS / Text</span>
+              <h3>Smishing</h3>
+            </div>
+            <p class="type-def">
+              Phishing delivered via SMS or mobile messaging apps. Small phone screens make it harder to inspect long URLs and sender details carefully.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>A text reads: "SwiftParcel: Delivery paused due to unpaid ₹45 customs fee. Pay now at <code>swiftparcel-track-fee.example</code>."</p>
+            </div>
+          </article>
+
+          <article class="type-card" data-category="targeted">
+            <div class="type-card-top">
+              <span class="badge badge-rose">Voice Call</span>
+              <h3>Vishing</h3>
+            </div>
+            <p class="type-def">
+              Voice phishing conducted over phone calls or VoIP, often using spoofed caller IDs and high-pressure scripts impersonating bank fraud teams or tech support.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>A caller claiming to be from "NorthStar Bank Fraud Desk" says a ₹25,000 transfer is pending and asks you to read out the 6-digit OTP sent to your phone.</p>
+            </div>
+          </article>
+
+          <article class="type-card" data-category="messaging">
+            <div class="type-card-top">
+              <span class="badge badge-amber">Duplicate Lure</span>
+              <h3>Clone Phishing</h3>
+            </div>
+            <p class="type-def">
+              Attackers take a legitimate, previously delivered email (such as an event invite or invoice), copy its exact layout, and replace the safe attachment or link with a malicious one.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>A student receives a second copy of a workshop schedule email saying "Updated attachment — please open <code>Schedule_Final.html</code> instead."</p>
+            </div>
+          </article>
+
+          <article class="type-card" data-category="web">
+            <div class="type-card-top">
+              <span class="badge badge-rose">Fake Portal</span>
+              <h3>Website Spoofing</h3>
+            </div>
+            <p class="type-def">
+              Creating a fraudulent website that visually mirrors a genuine login page—complete with brand colors and an HTTPS padlock—under a deceptive domain name.
+            </p>
+            <div class="example-box">
+              <span class="example-label">Fictional Example</span>
+              <p>A search ad or email link opens <code>campus-portal.auth-verify.example</code>, which looks identical to the university login page to steal student credentials.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 4: SPOT THE PHISHING EMAIL (INTERACTIVE LAB)
+         ===================================================== -->
+    <section id="email-lab" class="section" aria-labelledby="email-lab-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 04 • Interactive Exercise</span>
+          <h2 id="email-lab-heading">Spot the Phishing Email</h2>
+          <p class="section-lead">
+            Examine each fictional email below like a security analyst. Click on suspicious elements (sender address, urgent wording, link preview, attachments, or credential requests) to inspect why they are red flags. <strong>All examples are safe, local, and non-clickable simulations.</strong>
+          </p>
+        </div>
+
+        <div class="lab-controls">
+          <div class="scenario-switcher" role="group" aria-label="Choose fictional email scenario">
+            <button type="button" class="scenario-btn active" data-email-id="0">Email 1: Bank Alert</button>
+            <button type="button" class="scenario-btn" data-email-id="1">Email 2: IT Helpdesk</button>
+            <button type="button" class="scenario-btn" data-email-id="2">Email 3: Parcel Invoice</button>
+          </div>
+          <div class="lab-meta">
+            <span class="flag-counter" id="email-flag-counter" aria-live="polite">Red Flags Found: 0 / 5</span>
+            <button type="button" class="btn btn-sm btn-secondary" id="reveal-email-flags-btn">Reveal All Flags</button>
+            <button type="button" class="btn btn-sm btn-outline" id="reset-email-lab-btn">Reset Email</button>
+          </div>
+        </div>
+
+        <div class="email-lab-layout">
+          <!-- Simulated Email Client -->
+          <div class="email-client" id="email-client-view" aria-label="Simulated fictional email viewer">
+            <!-- Rendered dynamically by script.js -->
+          </div>
+
+          <!-- Analyst Explanation Panel -->
+          <aside class="inspector-panel" aria-live="polite" aria-label="Email red flag explanation">
+            <div class="inspector-header">
+              <span class="badge badge-cyan">Analyst Notes</span>
+              <h3 id="inspector-title">Click any highlighted area in the email</h3>
+            </div>
+            <p id="inspector-body" class="inspector-body">
+              Select a field inside the fictional email (such as the sender address, urgent sentence, link button, or attachment) to check whether it is a phishing red flag or a normal detail.
+            </p>
+            <div class="found-flags-list-wrap">
+              <h4>Identified Red Flags</h4>
+              <ul class="found-flags-list" id="found-flags-list">
+                <li class="empty-note">No red flags flagged yet. Start inspecting the email on the left!</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 5: FAKE WEBSITE AWARENESS & LOCAL URL INSPECTOR
+         ===================================================== -->
+    <section id="url-awareness" class="section section-alt" aria-labelledby="url-awareness-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 05 • Web &amp; URL Analysis</span>
+          <h2 id="url-awareness-heading">Fake Website Awareness</h2>
+          <p class="section-lead">
+            Phishers rely on users only reading the first few words of a web address or trusting the browser padlock icon. Learning how to read a URL from right to left reveals who actually owns the page.
+          </p>
+        </div>
+
+        <figure class="diagram-frame">
+          <img
+            src="images/url-anatomy.svg"
+            alt="Diagram comparing a legitimate fictional URL accounts.northstarbank.example with a deceptive subdomain URL northstarbank.com.verify-session-now.example"
+            width="860"
+            height="250"
+          >
+          <figcaption>Figure 2: Always identify the registered domain immediately before the first single slash (<code>/</code>).</figcaption>
+        </figure>
+
+        <div class="card-grid cols-3">
+          <article class="info-card">
+            <h3>Lookalike Domains &amp; Typos</h3>
+            <p>
+              Attackers swap visually similar characters (like <code>0</code> for <code>o</code>, <code>1</code> for <code>l</code>, or <code>rn</code> for <code>m</code>) or add extra hyphens such as <code>northstar-bank-login.example</code>.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>The HTTPS Padlock Myth</h3>
+            <p>
+              <strong>HTTPS only encrypts traffic</strong> between your browser and the server—it does <em>not</em> prove the website is trustworthy. Most modern phishing pages obtain free SSL/TLS certificates and display a padlock.
+            </p>
+          </article>
+          <article class="info-card">
+            <h3>Subdomain &amp; Fake Login Traps</h3>
+            <p>
+              In <code>login.bank.com.verify-now.example</code>, the true owner is <code>verify-now.example</code>—not <code>bank.com</code>. Fake login forms mirror official styling purely to record your password.
+            </p>
+          </article>
+        </div>
+
+        <!-- Fictional Comparison Table -->
+        <div class="panel table-panel">
+          <h3>Fictional Legitimate vs. Suspicious URL Examples</h3>
+          <div class="table-scroll">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Legitimate Fictional URL</th>
+                  <th>Deceptive Fictional URL</th>
+                  <th>Deception Technique Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>https://accounts.northstarbank.example/login</code></td>
+                  <td><code>https://northstarbank.com.security-check.example/login</code></td>
+                  <td>Subdomain spoofing (real owner is <code>security-check.example</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>https://portal.cloudbox.example/files</code></td>
+                  <td><code>https://portal.c1oudbox.example/files</code></td>
+                  <td>Typosquatting (number <code>1</code> replacing letter <code>l</code>)</td>
+                </tr>
+                <tr>
+                  <td><code>https://sso.campusuni.example/auth</code></td>
+                  <td><code>http://198.51.100.42/campusuni/auth</code></td>
+                  <td>Unencrypted HTTP + raw IP address instead of verified domain</td>
+                </tr>
+                <tr>
+                  <td><code>https://support.swiftparcel.example/track</code></td>
+                  <td><code>https://swiftparcel.example@phish-redirect.example/track</code></td>
+                  <td><code>@</code> symbol trick (browser navigates to host after <code>@</code>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Local-Only URL Inspection Exercise -->
+        <div class="panel url-inspector-panel">
+          <div class="panel-header">
+            <div>
+              <span class="badge badge-cyan">Safe Local Tool</span>
+              <h3>Interactive URL Inspection Exercise</h3>
+              <p class="muted-text">
+                Paste or type any fictional URL text below to inspect its structure locally. <strong>CyberShield never navigates to, fetches, or executes the entered address.</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="preset-row" aria-label="Load fictional sample URLs">
+            <span class="preset-label">Load fictional sample:</span>
+            <button type="button" class="preset-btn" data-url="https://accounts.northstarbank.example/security/settings">Safe Official Sample</button>
+            <button type="button" class="preset-btn" data-url="https://northstarbank.com.verify-session-now.example/login?urgent=1">Subdomain Spoof</button>
+            <button type="button" class="preset-btn" data-url="https://app.c1oudb0x-verify.example/reset-password">Typosquatting + Hyphens</button>
+            <button type="button" class="preset-btn" data-url="http://203.0.113.15:8080/portal/signin">Raw IP + HTTP</button>
+            <button type="button" class="preset-btn" data-url="https://trusted-bank.example@fake-login-portal.example/auth">@ Credential Trick</button>
+          </div>
+
+          <form id="url-inspector-form" class="url-form" novalidate>
+            <label for="url-input" class="sr-only">Enter a fictional URL to inspect locally</label>
+            <input
+              type="text"
+              id="url-input"
+              class="url-input"
+              placeholder="e.g., https://northstarbank.com.verify-login.example/signin"
+              autocomplete="off"
+              spellcheck="false"
+            >
+            <button type="submit" class="btn btn-primary">Inspect URL Locally</button>
+            <button type="button" class="btn btn-outline" id="url-clear-btn">Clear</button>
+          </form>
+
+          <div id="url-result" class="url-result" aria-live="polite">
+            <p class="muted-text">Enter a sample URL above or click one of the fictional presets to see a breakdown of protocol, subdomain, registered domain, path, and phishing risk indicators.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 6: SOCIAL ENGINEERING
+         ===================================================== -->
+    <section id="social-engineering" class="section" aria-labelledby="social-engineering-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 06 • Human Psychology</span>
+          <h2 id="social-engineering-heading">Social Engineering Techniques</h2>
+          <p class="section-lead">
+            <strong>Social engineering</strong> is the art of manipulating human emotions so people make security mistakes they would normally avoid. Understanding these five psychological triggers helps you pause before reacting.
+          </p>
+        </div>
+
+        <div class="se-grid">
+          <article class="se-card">
+            <div class="se-head">
+              <span class="badge badge-rose">Trigger 01</span>
+              <h3>Urgency</h3>
+            </div>
+            <p class="se-desc">Creates artificial countdowns ("Account closes in 30 minutes!") to stop you from verifying the request.</p>
+            <div class="se-example">
+              <strong>Example:</strong> "Final Notice: Confirm your payroll details before 5:00 PM today or your stipend will be delayed."
+            </div>
+            <div class="se-response">
+              <strong>Safe Response:</strong> Pause immediately. Legitimate organizations rarely force instant credential entry via unsolicited messages. Check via your official portal independently.
+            </div>
+          </article>
+
+          <article class="se-card">
+            <div class="se-head">
+              <span class="badge badge-rose">Trigger 02</span>
+              <h3>Fear &amp; Panic</h3>
+            </div>
+            <p class="se-desc">Threatens severe consequences—unauthorized charges, legal action, or account suspension—to cloud judgment.</p>
+            <div class="se-example">
+              <strong>Example:</strong> "Suspicious login detected from unknown device! Click here now to stop a ₹49,000 transaction."
+            </div>
+            <div class="se-response">
+              <strong>Safe Response:</strong> Do not click the alert link. Open your bank's official app or call the phone number printed on the back of your card.
+            </div>
+          </article>
+
+          <article class="se-card">
+            <div class="se-head">
+              <span class="badge badge-amber">Trigger 03</span>
+              <h3>Authority Impersonation</h3>
+            </div>
+            <p class="se-desc">Poses as a CEO, professor, IT administrator, police officer, or tax official so victims comply out of respect or fear.</p>
+            <div class="se-example">
+              <strong>Example:</strong> A spoofed message from "Dr. Sharma (Dean's Office)" asks a student to purchase gift cards or send account credentials urgently.
+            </div>
+            <div class="se-response">
+              <strong>Safe Response:</strong> Verify unusual requests through a separate, known channel (call the office directly or message on an official verified platform).
+            </div>
+          </article>
+
+          <article class="se-card">
+            <div class="se-head">
+              <span class="badge badge-cyan">Trigger 04</span>
+              <h3>Rewards &amp; Fake Offers</h3>
+            </div>
+            <p class="se-desc">Exploits curiosity or excitement using free scholarships, prizes, cashback, or exclusive job offers.</p>
+            <div class="se-example">
+              <strong>Example:</strong> "Congratulations! You won a free laptop in our Student Tech Giveaway — sign in with your university email to claim."
+            </div>
+            <div class="se-response">
+              <strong>Safe Response:</strong> Remember: if an unsolicited offer sounds too good to be true, it is almost certainly bait. Never sign in to claim unexpected prizes.
+            </div>
+          </article>
+
+          <article class="se-card">
+            <div class="se-head">
+              <span class="badge badge-blue">Trigger 05</span>
+              <h3>Trust Manipulation</h3>
+            </div>
+            <p class="se-desc">Uses familiar brands, friendly small talk, or a compromised friend's social media account to bypass skepticism.</p>
+            <div class="se-example">
+              <strong>Example:</strong> A hacked classmate's account DMs you: "Hey! Vote for my hackathon project here — just log in with your Google account."
+            </div>
+            <div class="se-response">
+              <strong>Safe Response:</strong> Even messages from friends can be compromised. Confirm directly via voice call or another trusted app before logging into unfamiliar links.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 7: REAL-WORLD CASE STUDIES
+         ===================================================== -->
+    <section id="case-studies" class="section section-alt" aria-labelledby="case-studies-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 07 • Incident Analysis</span>
+          <h2 id="case-studies-heading">Real-World Case Studies &amp; Educational Scenario</h2>
+          <p class="section-lead">
+            Examining documented real-world incidents shows how attackers combine phishing with human error—and what defensive controls prevent similar breaches.
+          </p>
+        </div>
+
+        <div class="case-grid">
+          <!-- Real-World Case Study 1 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="badge badge-blue">Real-World Incident • 2013</span>
+              <h3>Target Supply-Chain Breach (Fazio Mechanical Services)</h3>
+            </div>
+            <dl class="case-details">
+              <dt>Incident Summary</dt>
+              <dd>In late 2013, attackers compromised Target's payment systems after first breaching a third-party HVAC contractor, Fazio Mechanical Services, demonstrating how small vendors can serve as an entry point into larger organizations.</dd>
+              <dt>Attack Method</dt>
+              <dd>Phishing emails carrying Citadel malware (a Zeus variant) were sent to vendor employees, capturing valid login credentials for Target's vendor portal. Attackers later moved into corporate networks and deployed point-of-sale malware.</dd>
+              <dt>Warning Signs</dt>
+              <dd>Unsolicited email attachments targeting vendor staff, weak endpoint protection, and lack of multi-factor authentication on external vendor portal access.</dd>
+              <dt>Lessons Learned</dt>
+              <dd>Enforce MFA on all external and vendor accounts, apply strict network segmentation and least privilege, and train third-party contractors against attachment-based phishing.</dd>
+            </dl>
+          </article>
+
+          <!-- Real-World Case Study 2 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="badge badge-blue">Real-World Incident • 2016</span>
+              <h3>2016 Google Alert Spear-Phishing Incident (John Podesta)</h3>
+            </div>
+            <dl class="case-details">
+              <dt>Incident Summary</dt>
+              <dd>In March 2016, a spear-phishing email disguised as an official Google security warning led to the compromise of campaign chairman John Podesta's personal Gmail account.</dd>
+              <dt>Attack Method</dt>
+              <dd>The email warned "Someone has your password" and urged an immediate password change via a shortened Bitly link that redirected to a spoofed domain (<code>myaccount.google.com-securitysettingpage.tk</code>) mirroring Google's login page.</dd>
+              <dt>Warning Signs</dt>
+              <dd>Shortened URL masking the true destination, deceptive domain structure pretending to be <code>myaccount.google.com</code>, and urgent fear-driven language.</dd>
+              <dt>Lessons Learned</dt>
+              <dd>Never click shortened links in security alerts. Always open your browser manually or use a saved bookmark to check account security settings directly, and enable hardware-key or phishing-resistant MFA.</dd>
+            </dl>
+          </article>
+
+          <!-- Real-World Case Study 3 -->
+          <article class="case-card">
+            <div class="case-top">
+              <span class="badge badge-blue">Real-World Incident • 2020</span>
+              <h3>July 2020 Twitter VIP Social Engineering (Vishing) Attack</h3>
+            </div>
+            <dl class="case-details">
+              <dt>Incident Summary</dt>
+              <dd>In July 2020, attackers gained access to internal Twitter administrative tools and posted a cryptocurrency scam from over a hundred high-profile verified accounts.</dd>
+              <dt>Attack Method</dt>
+              <dd>Attackers used coordinated phone spear-phishing (vishing) targeting employees working remotely, impersonating internal IT staff and directing victims to a lookalike portal to capture credentials and MFA approvals.</dd>
+              <dt>Warning Signs</dt>
+              <dd>Unsolicited phone calls claiming urgent VPN or IT issues, requests to enter credentials on unfamiliar links, and requests to approve unexpected MFA prompts.</dd>
+              <dt>Lessons Learned</dt>
+              <dd>Verify IT support requests out-of-band, restrict internal administrative privileges, and adopt phishing-resistant FIDO2/WebAuthn security keys that cannot be proxied through fake login pages.</dd>
+            </dl>
+          </article>
+
+          <!-- Clearly Labeled Fictional Scenario -->
+          <article class="case-card case-card-fictional">
+            <div class="case-top">
+              <span class="badge badge-amber">Fictional Scenario • Student Context</span>
+              <h3>Campus Scholarship Portal Spoof (Fictional Case Study)</h3>
+            </div>
+            <dl class="case-details">
+              <dt>Fictional Incident Summary</dt>
+              <dd>In this fictional scenario, final-year engineering students receive an email offering a "National Merit Tech Grant" with a 24-hour claim deadline.</dd>
+              <dt>Simulated Attack Method</dt>
+              <dd>The message links to a fake portal (<code>scholarship-campus-edu.example</code>) designed to mimic the university Single Sign-On screen and collect student email passwords plus OTP codes.</dd>
+              <dt>Warning Signs</dt>
+              <dd>External non-university domain, artificial 24-hour urgency, generic greeting, and a form asking for an SMS OTP right after login.</dd>
+              <dt>Lessons Learned</dt>
+              <dd>Always verify scholarship notices on your university's official noticeboard or domain, and never enter campus credentials on unverified third-party links.</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 8: CYBERSECURITY SAFETY TIPS
+         ===================================================== -->
+    <section id="safety-tips" class="section" aria-labelledby="safety-tips-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 08 • Practical Defense</span>
+          <h2 id="safety-tips-heading">8 Essential Cybersecurity Safety Tips</h2>
+          <p class="section-lead">
+            Consistent everyday habits are your strongest defense against phishing and account takeover. Apply these eight rules across personal, academic, and workplace accounts.
+          </p>
+        </div>
+
+        <div class="tips-grid">
+          <article class="tip-card">
+            <span class="tip-num">01</span>
+            <h3>Verify Sender Identity</h3>
+            <p>Expand the full email address rather than trusting the display name. Watch for subtle misspellings or free webmail domains pretending to be corporations.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">02</span>
+            <h3>Never Share Passwords or OTPs</h3>
+            <p>No legitimate bank, university, or IT helpdesk will ever ask for your password, PIN, or one-time verification code over email, SMS, or phone.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">03</span>
+            <h3>Enable Multi-Factor Authentication</h3>
+            <p>Use an authenticator app or hardware security key (FIDO2/passkey) instead of SMS whenever possible—and never approve unexpected MFA push prompts.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">04</span>
+            <h3>Use a Password Manager</h3>
+            <p>Password managers create unique passwords for every site and refuse to auto-fill on fake lookalike domains—acting as an automatic phishing detector.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">05</span>
+            <h3>Avoid Suspicious Attachments</h3>
+            <p>Be cautious of unexpected <code>.zip</code>, <code>.html</code>, <code>.exe</code>, or macro-enabled Office files (<code>.docm</code>, <code>.xlsm</code>), even when they look like invoices or resumes.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">06</span>
+            <h3>Report Phishing Emails</h3>
+            <p>Use your email client's "Report Phishing" button or forward suspicious workplace messages to your IT security team so filters can protect other users.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">07</span>
+            <h3>Keep Software Updated</h3>
+            <p>Install browser, operating system, and antivirus updates promptly so known security vulnerabilities cannot be exploited if you accidentally visit a bad page.</p>
+          </article>
+          <article class="tip-card">
+            <span class="tip-num">08</span>
+            <h3>Independently Verify Domains</h3>
+            <p>Instead of clicking links inside urgent alerts, type the official domain manually or open your saved bookmark to check your account status safely.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 9: INTERACTIVE PHISHING QUIZ
+         ===================================================== -->
+    <section id="quiz" class="section section-alt" aria-labelledby="quiz-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 09 • Knowledge Assessment</span>
+          <h2 id="quiz-heading">Interactive Phishing Awareness Quiz</h2>
+          <p class="section-lead">
+            Test your phishing defense skills across 12 multiple-choice questions. Select an answer and click <strong>Submit Answer</strong> to see feedback and an explanation.
+          </p>
+        </div>
+
+        <div class="quiz-shell" id="quiz-shell">
+          <!-- Quiz Active Screen -->
+          <div id="quiz-active-view">
+            <div class="quiz-topbar">
+              <span class="quiz-progress-text" id="quiz-progress-text">Question 1 of 12</span>
+              <span class="quiz-score-pill" id="quiz-live-score">Score: 0</span>
+            </div>
+            <div class="quiz-bar-track" aria-hidden="true">
+              <div class="quiz-bar-fill" id="quiz-bar-fill"></div>
+            </div>
+
+            <div class="quiz-question-box">
+              <span class="badge badge-cyan" id="quiz-topic-badge">Topic</span>
+              <h3 id="quiz-question-text" class="quiz-question-text">Loading question...</h3>
+            </div>
+
+            <fieldset class="quiz-options" id="quiz-options">
+              <legend class="sr-only">Answer choices</legend>
+              <!-- Populated by script.js -->
+            </fieldset>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quiz-submit-btn" disabled>Submit Answer</button>
+              <button type="button" class="btn btn-secondary hidden" id="quiz-next-btn">Next Question</button>
+            </div>
+
+            <div id="quiz-feedback" class="quiz-feedback hidden" aria-live="polite">
+              <!-- Instant feedback + explanation rendered here -->
+            </div>
+          </div>
+
+          <!-- Quiz Final Results Screen -->
+          <div id="quiz-results-view" class="quiz-results hidden" aria-live="polite">
+            <span class="badge badge-cyan" id="results-tier-badge">Assessment Complete</span>
+            <h3 id="results-headline">Your Phishing Defense Score</h3>
+            <div class="results-score-row">
+              <div class="score-circle">
+                <span id="results-score-value">0 / 12</span>
+                <small id="results-percent">0%</small>
+              </div>
+              <p id="results-summary-text" class="results-summary-text"></p>
+            </div>
+
+            <div id="results-review-wrap" class="results-review-wrap">
+              <h4>Question Review</h4>
+              <ul id="results-review-list" class="results-review-list"></ul>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quiz-retake-btn">Retake Quiz</button>
+              <a href="#summary" class="btn btn-outline">Go to Final Checklist</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODULE 10: FINAL LEARNING SUMMARY & CHECKLIST
+         ===================================================== -->
+    <section id="summary" class="section" aria-labelledby="summary-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Module 10 • Takeaways &amp; Readiness</span>
+          <h2 id="summary-heading">Final Learning Summary &amp; Action Checklist</h2>
+          <p class="section-lead">
+            Technology alone cannot stop every phishing attempt—informed, alert people are the decisive layer of cybersecurity. Apply these core principles every time you open your inbox or browser.
+          </p>
+        </div>
+
+        <div class="summary-layout">
+          <div class="panel takeaways-panel">
+            <h3>Key Lessons to Remember</h3>
+            <ul class="takeaway-list">
+              <li>
+                <strong>Slow down on urgency:</strong> Artificial deadlines and fear-based warnings are designed to bypass critical thinking.
+              </li>
+              <li>
+                <strong>Read domains right to left:</strong> Always inspect the registered domain immediately before the first single <code>/</code>, and ignore misleading subdomains.
+              </li>
+              <li>
+                <strong>Padlock ≠ Legitimate:</strong> HTTPS only means your connection is encrypted; attackers routinely use HTTPS on fake login pages.
+              </li>
+              <li>
+                <strong>Use out-of-band verification:</strong> Confirm unexpected IT, bank, or executive requests through an official website bookmark or known phone number.
+              </li>
+              <li>
+                <strong>Protect your community:</strong> Reporting phishing emails helps block threats before classmates, colleagues, or family members get tricked.
+              </li>
+            </ul>
+            <div class="summary-cta-row">
+              <a href="#email-lab" class="btn btn-secondary">Practice Email Lab Again</a>
+              <a href="#quiz" class="btn btn-outline">Review Quiz</a>
+            </div>
+          </div>
+
+          <div class="panel checklist-panel">
+            <div class="checklist-header">
+              <div>
+                <h3>Personal Cyber Hygiene Checklist</h3>
+                <p class="muted-text">Check off each security habit as you adopt it in daily life.</p>
+              </div>
+              <span class="flag-counter" id="checklist-progress" aria-live="polite">0 / 8 Ready</span>
+            </div>
+
+            <ul class="checklist-items" id="cyber-checklist">
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I inspect the full sender email address before trusting display names.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I verify the registered domain (before the first <code>/</code>) before logging in.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I never share passwords, PINs, or OTP codes with anyone.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I use Multi-Factor Authentication (MFA) on my important accounts.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I use a password manager with unique passwords for each website.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I access banking and university accounts via bookmarks instead of email links.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I keep my browser, OS, and apps updated with security patches.</span>
+                </label>
+              </li>
+              <li>
+                <label class="check-label">
+                  <input type="checkbox" class="hygiene-check">
+                  <span>I report suspicious emails instead of forwarding or clicking them.</span>
+                </label>
+              </li>
+            </ul>
+
+            <div class="checklist-footer">
+              <p id="checklist-encouragement" class="muted-text" aria-live="polite">
+                Start checking off habits above to track your daily phishing readiness!
+              </p>
+              <button type="button" class="btn btn-sm btn-outline" id="reset-checklist-btn">Reset Checklist</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="images/favicon.svg" alt="" width="28" height="28">
+          <span class="brand-name">CyberShield</span>
+        </div>
+        <p class="muted-text">
+          Defensive Cybersecurity Education Platform built for <strong>CodSoft Cyber Security Internship — Task 2</strong> by <strong>J Sujan</strong> (DEC BATCH C42).
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Quick Navigation</h4>
+        <ul>
+          <li><a href="#home">Home Dashboard</a></li>
+          <li><a href="#what-is-phishing">What Is Phishing?</a></li>
+          <li><a href="#email-lab">Spot the Email Lab</a></li>
+          <li><a href="#url-awareness">URL Inspector</a></li>
+          <li><a href="#quiz">12-Question Quiz</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-ethics">
+        <h4>Educational &amp; Ethical Notice</h4>
+        <p class="muted-text">
+          This platform is strictly for defensive cybersecurity awareness. It does not collect credentials, store personal data, send emails, or visit submitted URLs. All simulated scenarios use fictional <code>.example</code> domains.
+        </p>
+        <a href="#top" class="back-top-link">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

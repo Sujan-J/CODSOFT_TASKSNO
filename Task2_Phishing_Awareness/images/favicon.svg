@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CyberShield emblem">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0b1324"/>
+  <path d="M32 8L12 16v14c0 13.2 8.5 24.4 20 28 11.5-3.6 20-14.8 20-28V16L32 8z" fill="#0f172a" stroke="url(#shieldGrad)" stroke-width="3"/>
+  <path d="M32 14L17 20v10c0 10.1 6.3 18.8 15 21.8 8.7-3 15-11.7 15-21.8V20L32 14z" fill="url(#shieldGrad)" fill-opacity="0.16"/>
+  <path d="M25 32l5 5 10-11" fill="none" stroke="#22d3ee" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
