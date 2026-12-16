@@ -1,0 +1,2 @@
+Welcome to the Student Note Vault resource folder.
+This is a safe sample text file used to verify authorized file downloads versus path traversal defenses.

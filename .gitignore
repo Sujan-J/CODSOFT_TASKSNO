@@ -18,6 +18,8 @@ node_modules/
 npm-debug.log*
 .env.local
 
-# Temporary screenshots or local test outputs
+# Temporary screenshots, local databases, or test outputs
 *.tmp
 *.log
+*.db
+*.sqlite3
